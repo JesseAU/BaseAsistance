@@ -21,7 +21,7 @@ export default function Jornada() {
             if (jornadaActual && jornadaActual.estado === 'activa') {
                 const inicio = new Date(`${jornadaActual.fecha}T${jornadaActual.hora_inicio}`);
                 const ahora = new Date();
-                const diff = Math.max(0, ahora - inicio);
+                const diff = (!isNaN(inicio.getTime())) ? Math.max(0, ahora - inicio) : 0;
 
                 const horas = Math.floor(diff / (1000 * 60 * 60));
                 const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -59,6 +59,21 @@ export default function Jornada() {
         }
     };
 
+    const reanudarJornada = async () => {
+        if (!jornadaActual) return;
+        setLoading(true);
+        try {
+            const { data, error } = await jornadasService.reanudarJornada(jornadaActual.id);
+            if (error) throw error;
+            setJornadaActual(data);
+        } catch (error) {
+            console.error('Error resuming jornada:', error);
+            alert('Error al reanudar la jornada');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const pausarJornada = async () => {
         if (!jornadaActual) return;
 
@@ -83,8 +98,19 @@ export default function Jornada() {
             const { data, error } = await jornadasService.finalizarJornada(jornadaActual.id);
             if (error) throw error;
 
-            const horas = Math.floor(data.horas_trabajadas);
-            const minutos = Math.round((data.horas_trabajadas - horas) * 60);
+            // Parser local para manejar INTERVAL o Number
+            const parseVal = (v) => {
+                if (typeof v === 'number') return v;
+                if (typeof v === 'string' && v.includes(':')) {
+                    const parts = v.split(':');
+                    return (parseFloat(parts[0]) || 0) + (parseFloat(parts[1]) || 0) / 60 + (parseFloat(parts[2]) || 0) / 3600;
+                }
+                return parseFloat(v) || 0;
+            };
+
+            const totalHoras = parseVal(data.horas_trabajadas);
+            const horas = Math.floor(totalHoras);
+            const minutos = Math.round((totalHoras - horas) * 60);
             alert(`Jornada finalizada. Trabajaste ${horas} horas y ${minutos} minutos.`);
 
             setJornadaActual(data);
@@ -184,16 +210,28 @@ export default function Jornada() {
                 <Card className="h-full">
                     <CardHeader title="Controles" />
                     <CardContent className="flex flex-col justify-center gap-4 py-8">
-                        <Button
-                            variant="primary"
-                            size="lg"
-                            onClick={iniciarJornada}
-                            disabled={jornadaActual && jornadaActual.estado !== 'finalizada'}
-                            isLoading={loading}
-                            className="w-full py-4 text-lg"
-                        >
-                            ▶️ Iniciar Jornada
-                        </Button>
+                        {jornadaActual?.estado === 'pausada' ? (
+                            <Button
+                                variant="primary"
+                                size="lg"
+                                onClick={reanudarJornada}
+                                isLoading={loading}
+                                className="w-full py-4 text-lg bg-blue-600 hover:bg-blue-700"
+                            >
+                                ⏯️ Reanudar Jornada
+                            </Button>
+                        ) : (
+                            <Button
+                                variant="primary"
+                                size="lg"
+                                onClick={iniciarJornada}
+                                disabled={jornadaActual && jornadaActual.estado !== 'finalizada'}
+                                isLoading={loading}
+                                className="w-full py-4 text-lg"
+                            >
+                                ▶️ Iniciar Jornada
+                            </Button>
+                        )}
 
                         <Button
                             variant="secondary"

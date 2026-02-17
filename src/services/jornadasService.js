@@ -27,6 +27,30 @@ export async function iniciarJornada(userId) {
     return { data, error };
 }
 
+export async function reanudarJornada(jornadaId) {
+    const { data, error } = await supabase
+        .from('jornadas')
+        .update({
+            estado: 'activa',
+            hora_pausa: null
+        })
+        .eq('id', jornadaId)
+        .select()
+        .single();
+
+    if (error) {
+        console.error('SUPABASE ERROR (reanudarJornada):', {
+            message: error.message,
+            details: error.details,
+            hint: error.hint,
+            code: error.code
+        });
+        throw error;
+    }
+
+    return { data, error };
+}
+
 export async function pausarJornada(jornadaId) {
     const { data, error } = await supabase
         .from('jornadas')
@@ -65,17 +89,25 @@ export async function finalizarJornada(jornadaId) {
         throw new Error('Jornada no encontrada');
     }
 
-    const inicio = new Date(`${jornada.fecha}T${jornada.hora_inicio}`);
+    // Asegurar que la fecha de inicio sea válida
+    const inicioStr = `${jornada.fecha}T${jornada.hora_inicio}`;
+    const inicio = new Date(inicioStr);
     const fin = new Date();
-    const diff = fin - inicio;
-    const horas = (diff / (1000 * 60 * 60));
+
+    let horas = 0;
+    if (!isNaN(inicio.getTime())) {
+        const diff = Math.max(0, fin - inicio);
+        horas = (diff / (1000 * 60 * 60));
+    } else {
+        console.error('Error: Fecha de inicio inválida para calcular horas', { inicioStr });
+    }
 
     const { data, error } = await supabase
         .from('jornadas')
         .update({
             estado: 'finalizada',
             hora_fin: horaFin,
-            horas_trabajadas: parseFloat(horas.toFixed(2))
+            horas_trabajadas: `${horas.toFixed(4)} hours`
         })
         .eq('id', jornadaId)
         .select()

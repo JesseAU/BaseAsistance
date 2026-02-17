@@ -5,6 +5,7 @@ import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Jornada from './pages/Jornada';
 import Historial from './pages/Historial';
+import NextExercise from './pages/NextExercise';
 
 export default function AppRoutes() {
     return (
@@ -64,6 +65,14 @@ export default function AppRoutes() {
                 element={
                     <ProtectedRoute>
                         <Dashboard />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/next-exercise"
+                element={
+                    <ProtectedRoute>
+                        <NextExercise />
                     </ProtectedRoute>
                 }
             />
