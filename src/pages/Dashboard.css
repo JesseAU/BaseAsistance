@@ -407,7 +407,32 @@
     flex-direction: column;
     gap: var(--space-6);
     padding-bottom: 20px;
-    /* Reduced as requested */
+}
+
+/* Welcome Section */
+.welcome-section {
+    display: flex;
+    gap: var(--space-6);
+    align-items: stretch;
+}
+
+.welcome-card-wrapper {
+    flex: 1;
+}
+
+.weather-widget-wrapper {
+    width: 320px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+    .welcome-section {
+        flex-direction: column;
+    }
+    
+    .weather-widget-wrapper {
+        width: 100%;
+    }
 }
 
 /* Metrics - Top */

@@ -9,6 +9,8 @@ import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from 'recharts';
 import { Play, Pause, Square, Utensils, Coffee, Clock } from 'lucide-react';
+import WelcomeCard from '../components/dashboard/WelcomeCard';
+import WeatherWidget from '../components/dashboard/WeatherWidget';
 import './Dashboard.css';
 
 export default function Dashboard() {
@@ -263,6 +265,16 @@ export default function Dashboard() {
     return (
         <Layout title="Dashboard" subtitle="Bienvenido al panel de control de tu actividad diaria">
             <div className="dashboard-container">
+                {/* Welcome Card & Weather */}
+                <div className="welcome-section">
+                    <div className="welcome-card-wrapper">
+                        <WelcomeCard user={user} />
+                    </div>
+                    <div className="weather-widget-wrapper">
+                        <WeatherWidget />
+                    </div>
+                </div>
+                
                 {/* Top: Metrics */}
                 <div className="metrics-row">
                     <Card className="metric-card">

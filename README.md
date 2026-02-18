@@ -20,20 +20,51 @@
 
 ---
 
+## ✨ Nuevas Funcionalidades - Actividad 3
+
+### 1. 🌤️ Widget del Clima (OpenWeatherMap)
+
+Integración en tiempo real para mostrar las condiciones meteorológicas locales del usuario.
+
+- **API**: OpenWeatherMap
+- **Funcionalidad**: Detección automática de ubicación y visualización de temperatura/estado.
+- **UI**: Diseño limpio integrado en el Dashboard.
+
+### 2. 👋 Tarjeta de Bienvenida Personalizada
+
+Módulo dinámico en el Dashboard para mejorar la experiencia de usuario.
+
+- **Personalización**: Saludo basado en la hora del día (Buenos días/tardes).
+- **Nombre de Usuario**: Extracción automática del perfil.
+- **Feedback Visual**: Frases motivacionales rotativas.
+
+### 3. 🛡️ Mejoras en Core Service (Jornadas)
+
+Optimización crítica en `jornadasService.js` para la integridad de datos.
+
+- **Validación Robusta**: Prevención de registros duplicados o corruptos.
+- **Reanudación de Sesión**: Capacidad de recuperar el estado de la jornada tras recargas.
+
+---
+
 ## 🧠 Sistema de Skills (RPSoft Standards)
 
 Este proyecto implementa **AI Skills** para garantizar la excelencia operativa y técnica. Estas reglas son detectadas automáticamente por el asistente de desarrollo.
 
 ### 🎨 RPSoft UI — Identidad Visual
+
 Garantiza un "Vibe" premium y consistente en toda la aplicación.
+
 - **Tokens**: Uso de acento **Lime (#C5FF00)** y esquinas redondeadas de **12-16px**.
-- **Regla de Oro del Tiempo**: 
+- **Regla de Oro del Tiempo**:
   - **Uso Técnico**: Formato digital `HH:MM:SS` en todas las tablas y listas.
   - **Uso Ejecutivo**: Formato legible `179h 11m` en dashboards y KPIs superiores.
 - **Componentización**: Se prohíbe el estilo inline; se debe usar el sistema atómico en `src/components/common`.
 
 ### 🔐 RPSoft Supabase — Database & Security
+
 Define cómo interactuamos con la capa de datos de forma segura.
+
 - **Security First**: RLS (Row Level Security) obligatorio en cada tabla mediante `auth.uid()`.
 - **Arquitectura**: Lógica de base de datos aislada en `src/services/`.
 - **Clean DB**: Nomenclatura plural para tablas y `snake_case` para campos, con timestamps de auditoría.
@@ -48,10 +79,10 @@ erDiagram
     USUARIOS ||--o{ CLIENTES : "gestiona"
     USUARIOS ||--o{ PROYECTOS : "supervisa"
     USUARIOS ||--o{ TAREAS : "define"
-    
+
     CLIENTES ||--o{ PROYECTOS : "contrata"
     PROYECTOS ||--o{ TAREAS : "contiene"
-    
+
     PROYECTOS ||--o{ JORNADAS : "asociado_a"
     TAREAS ||--o{ JORNADAS : "ejecutada_en"
 ```
@@ -60,14 +91,14 @@ erDiagram
 
 ## 🛠️ Stack Tecnológico
 
-| Capa | Tecnología |
-| :--- | :--- |
-| **Frontend** | React 18 (Hooks, Context API) |
-| **Build Tool** | Vite |
-| **Backend/DB** | Supabase (Postgres + Auth) |
-| **Estilos** | CSS Moderno (Variables & Flexbox/Grid) |
-| **Iconos** | Lucide React |
-| **Gráficos** | Recharts |
+| Capa           | Tecnología                             |
+| :------------- | :------------------------------------- |
+| **Frontend**   | React 18 (Hooks, Context API)          |
+| **Build Tool** | Vite                                   |
+| **Backend/DB** | Supabase (Postgres + Auth)             |
+| **Estilos**    | CSS Moderno (Variables & Flexbox/Grid) |
+| **Iconos**     | Lucide React                           |
+| **Gráficos**   | Recharts                               |
 
 ---
 
@@ -87,6 +118,7 @@ src/
 ## ⚙️ Instalación Local
 
 1. **Clonar e instalar:**
+
    ```bash
    npm install
    ```

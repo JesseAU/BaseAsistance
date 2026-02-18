@@ -18,3 +18,13 @@ Este log documenta la aplicación de las skills de RPSoft para corregir y mejora
 - **Descripción**: Los iconos y el texto en los botones de acción del Dashboard no estaban centrados correctamente.
 - **Corrección**: Refactorización de `.action-btn` en `Dashboard.css` usando Flexbox y `gap`, eliminando estilos inline negativos.
 - **Skill Aplicada**: `rpsoft-ui` (Component Guidelines).
+
+## Mejora de Código: Validación preventiva en iniciarJornada
+- **Descripción**: Se agregó validación para prevenir casos edge donde se pudieran crear jornadas duplicadas.
+- **Corrección**: Agregado pre-chequeo con `getJornadaActiva`.
+- **Skill Aplicada**: `rpsoft-supabase` (Best Practices).
+
+## Mejora de Código: Función reanudarJornada explícita
+- **Descripción**: Aunque reanudar funcionaba, se creó una función dedicada para mayor claridad del código.
+- **Corrección**: Implementada función `reanudarJornada`.
+- **Skill Aplicada**: `rpsoft-supabase` (Code Quality).
